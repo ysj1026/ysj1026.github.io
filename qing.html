@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rilakkuma 轻松熊官网</title>
+  <style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  transition: all 0.3s ease;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🐻%3C/text%3E%3C/svg%3E"), pointer;
+}
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef9f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e5ddd0;
+      border-radius: 10px;
+    }
+
+    :root {
+      --bg-color: linear-gradient(135deg, #fef9f5, #f8f1eb);
+      --text-color: #665c54;
+      --card-bg: #ffffff;
+      --header-bg: rgba(255,255,255,0.65);
+      --header-solid: rgba(255,255,255,0.95);
+      --shadow: 0 4px 12px rgba(150,130,110,0.12);
+      --border-color: #e5ddd0;
+      --decor-color: #f0e6dc;
+      --flow-color: linear-gradient(45deg, #ffe8d6, #e8f4f8, #fceef4, #ffe8d6);
+    }
+
+    body.dark-mode {
+      background: #2c2c3e !important;
+      background-image: none !important;
+      --text-color: #eaeaea;
+      --card-bg: #383852;
+      --header-bg: rgba(40,40,60,0.75);
+      --header-solid: rgba(40,40,60,0.95);
+      --shadow: 0 4px 15px rgba(0,0,0,0.25);
+      --border-color: #555;
+      --decor-color: #4a4a6a;
+      --flow-color: linear-gradient(45deg, #555a7a, #4a4f6b, #5a5a7a, #4a4f6b);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.8;
+      min-height: 100vh;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 15 Q25 5 35 15 T55 15' stroke='%23e5ddd0' fill='none' opacity='0.2'/%3E%3C/svg%3E");
+    }
+
+    .loading-wrap {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background:#fff; display:flex; align-items:center; justify-content:center;
+      z-index:99999; transition:0.8s;
+    }
+    .loading-wrap.hide { opacity:0; visibility:hidden; }
+    .loading-bear { font-size:60px; animation:rotate 1.5s linear infinite; }
+    @keyframes rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+    /* 桌面精灵版：侧边轻松熊 */
+.side-bear {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 42px;
+  z-index: 997;
+  animation: bearSway 3s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.side-bear:hover {
+  transform: translateY(-50%) scale(1.15);
+}
+.side-bear.active {
+  animation: bearShake 0.5s ease-in-out;
+}
+.side-bear.look-right {
+  transform: translateY(-50%) rotate(10deg);
+}
+.side-bear.look-left {
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+/* 侧边时钟：一直显示 */
+.side-clock {
+  position: absolute;
+  left: 70px;
+  top: calc(50% + 30px);
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  color: #665c54;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  white-space: nowrap;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.dark-mode .side-clock {
+  background: rgba(40,40,60,0.9);
+  color: #eaeaea;
+}
+@keyframes bearSway {
+  0%, 100% { transform: translateY(-50%) rotate(-6deg); }
+  50% { transform: translateY(-50%) rotate(6deg); }
+}
+@keyframes bearShake {
+  0%,100% { transform: translateY(-50%) rotate(0); }
+  25% { transform: translateY(-50%) rotate(-15deg); }
+  75% { transform: translateY(-50%) rotate(15deg); }
+}
+
+    .card-item { position:relative; }
+    .heart {
+      position:absolute; top:14px; right:14px; font-size:22px;
+      color:#ccc; opacity:0; transform:scale(0.8); transition:0.3s;
+      cursor:pointer;
+    }
+    .card-item:hover .heart { opacity:1; transform:scale(1); }
+    .heart.active { color:#ff7b9c; }
+
+    .wave { width:100%; height:50px; line-height:0; overflow:hidden; margin:30px 0; }
+    .wave svg { width:100%; height:100%; }
+
+    .progress-bar-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: #d9c9bc;
+      width: 0%;
+      z-index: 10000;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .fall-item {
+      position: fixed;
+      top: -50px;
+      z-index: 0;
+      pointer-events: none;
+      animation: fallDown linear forwards;
+      opacity: 0.7;
+      font-size: 20px;
+    }
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .click-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 9999;
+      animation: clickFloat 1.2s ease-out forwards;
+    }
+    @keyframes clickFloat {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1.4); }
+    }
+
+    .decor-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--decor-color);
+      opacity: 0.25;
+      z-index: 1;
+    }
+
+    .character-card,.review-card,.community-card,.shop-card,.product-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease;
+    }
+    .character-card::before,.review-card::before,.community-card::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: calc(100% + 4px);
+      height: calc(100% + 4px);
+      background: var(--flow-color);
+      background-size: 400% 400%;
+      border-radius: 22px;
+      z-index: -1;
+      animation: flowBorder 8s linear infinite;
+    }
+    @keyframes flowBorder {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .float-item {
+      position: absolute;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    .float-delay1 { animation-delay: 1s; }
+    .float-delay2 { animation-delay: 2s; }
+    .float-delay3 { animation-delay: 3s; }
+
+    ul, ol { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; border: none; }
+    button { border: none; outline: none; cursor: pointer; background:none; }
+    input {
+      outline: none;
+      background: transparent;
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-padding { padding: 70px 0; position:relative; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 70px;
+      height: 2px;
+      background: var(--decor-color);
+      position: absolute;
+      left: 50%;
+      bottom: -15px;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .section-title.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .section-title p {
+      font-size: 15px;
+      opacity: 0.8;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-primary {
+      padding: 11px 28px;
+      background: linear-gradient(90deg, #f3e9df, #ede2d5);
+      color: #665c54;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: all 0.4s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 6px 18px rgba(150,130,110,0.18);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: none;
+      z-index: 999;
+      transition: all 0.4s ease;
+    }
+    header.active {
+      background: var(--header-solid);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-wrapper { 
+      height: 70px; 
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-menu li a {
+      font-size: 15px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-menu li a:hover {
+      background: var(--decor-color);
+      transform: translateY(-2px);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .lang-switch, .mode-switch {
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .lang-switch:hover,.mode-switch:hover {
+      background: var(--decor-color);
+    }
+
+    .lang-switch .line {
+      width: 1px;
+      height: 14px;
+      background: var(--text-color);
+      margin: 0 6px;
+    }
+
+    .banner {
+      width: 100%;
+      height: 720px;
+      background: #f8f1eb;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .dark-mode .banner {
+      background: #383852;
+    }
+
+    .shake-cat-wrap {
+      animation: swing 6s ease-in-out infinite;
+      transform-origin: top center;
+      margin-bottom: 40px;
+    }
+
+    .shake-cat-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(100,80,60,0.15);
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    .banner-content { text-align: center; z-index:2;position:relative; }
+    .banner-title {
+      font-size: 44px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .banner-subtitle {
+      font-size: 17px;
+      opacity: 0.8;
+      margin-bottom: 35px;
+    }
+
+    .character-section {
+      background: rgba(255,255,255,0.5);
+      border-radius: 25px;
+      margin: 0 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .dark-mode .character-section {
+      background: rgba(50,50,80,0.4);
+    }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 20px;
+    }
+
+    .character-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.3s ease;
+      z-index:2;
+    }
+
+    .character-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .character-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(150,130,110,0.15);
+    }
+
+    .character-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      overflow: hidden;
+      border: 3px solid #f0e6dc;
+    }
+
+    .character-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .character-desc {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .brand-history {
+      background: linear-gradient(135deg,#faf4ee 0%, #f5ede4 100%);
+      border-radius: 25px;
+      margin: 0 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .dark-mode .brand-history {
+      background: #383852;
+      background-image: none;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      background: var(--card-bg);
+      padding: 25px 30px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .history-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(150,130,110,0.15);
+    }
+
+    .history-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .history-year {
+      min-width: 75px;
+      height: 35px;
+      line-height: 35px;
+      background: #f0e6dc;
+      border-radius: 18px;
+      text-align: center;
+      font-weight: 700;
+      color: #665c54;
+      flex-shrink: 0;
+    }
+
+    .history-text h4 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .history-text p {
+      font-size: 15px;
+      opacity: 0.85;
+      line-height: 1.9;
+    }
+
+    .news-wrapper {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px 40px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .news-wrapper:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(150,130,110,0.15);
+    }
+    .news-carousel {
+      width: 420px;
+      height: 320px;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .news-img-box {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .news-img-box.active {
+      opacity: 1;
+    }
+    .news-list {
+      flex: 1;
+      margin-left: 30px;
+    }
+    .news-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px dashed #e5ddd0;
+      font-size: 17px;
+      transition: all 0.3s;
+    }
+    .news-item:hover {
+      padding-left: 10px;
+      color: #947e6c;
+    }
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .subscribe-section {
+      background: linear-gradient(90deg,#f3e9df,#ede2d5);
+      border-radius: 25px;
+      margin: 0 20px 70px;
+      padding: 50px 0;
+      text-align: center;
+      position:relative;
+      overflow:hidden;
+    }
+    .subscribe-section .sub-title {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #665c54;
+      font-weight: 600;
+    }
+    .subscribe-input {
+      width: 450px;
+      padding: 15px 25px;
+      border-radius: 50px;
+      margin-right: 20px;
+      font-size: 16px;
+      color: #333;
+      background:#fff;
+      box-shadow: inset 0 2px 6px rgba(150,130,110,0.1);
+    }
+    .subscribe-btn {
+      padding: 15px 35px;
+      background:#665c54;
+      color:#fff;
+      border-radius: 50px;
+      border:none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .subscribe-btn:hover {
+      background:#554b44;
+      transform: scale(1.03);
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      z-index:2;
+      transition: all 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+    }
+    .star {
+      color:#ffcc80;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .review-desc {
+      font-size: 15px;
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+    .review-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #806e60;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 90px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #f0e6dc;
+      color: #665c54;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 50px;
+      font-size: 26px;
+      display: none;
+      z-index: 998;
+      box-shadow: var(--shadow);
+    }
+    .back-top.show { display: block; }
+
+    .music-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #f0e6dc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #665c54;
+      box-shadow: var(--shadow);
+      z-index: 999;
+      cursor: pointer;
+    }
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+
+    footer {
+      background:#665c54;color:#fff;padding:60px 0 30px;
+      position:relative;
+      overflow:hidden;
+    }
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4,
+body.dark-mode p,body.dark-mode .nav-menu a,
+body.dark-mode .news-item,body.dark-mode .character-desc,
+body.dark-mode .review-desc,body.dark-mode .history-text p,
+body.dark-mode .footer-links a {
+  color: #ffffff !important;
+  opacity: 0.95 !important;
+}
+
+.mouse-follow {
+  position: fixed;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1.5px solid #f8c8d8;
+  background: radial-gradient(circle, rgba(248,200,216,0.3) 0%, rgba(248,200,216,0) 70%);
+  pointer-events: none;
+  z-index: 999999;
+  transition: 0.06s ease;
+  box-shadow: 0 0 12px rgba(248,200,216,0.5);
+}
+
+/* ======================
+   暗色模式 · 星空彩蛋
+====================== */
+body.dark-mode {
+  background: #1a1a2e !important;
+  background-image: radial-gradient(circle at 50% 50%, #292946, #1a1a2e) !important;
+  position: relative;
+}
+.star {
+  position: fixed;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+  z-index: -1;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; }
+  50%  { opacity: 1; }
+}
+body.dark-mode .side-bear {
+  color: #fdd835;
+}
+  </style>
+</head>
+<body>
+
+<div class="loading-wrap"><div class="loading-bear">🐻</div></div>
+<!-- 侧边轻松熊 + 时钟 -->
+<div class="side-bear" id="bearSprite">
+  🐻
+  <div class="side-clock" id="sideClock">00:00:00</div>
+</div>
+<div class="progress-bar-top"></div>
+
+<div class="float-item float-delay1" style="top:15%;left:5%;font-size:30px;opacity:0.2;">☁️</div>
+<div class="float-item float-delay2" style="top:40px;right:8%;font-size:26px;opacity:0.25;">🍯</div>
+<div class="float-item float-delay3" style="bottom:20%;left:10%;font-size:28px;opacity:0.2;">🐻</div>
+
+<section class="banner" id="banner">
+  <div class="decor-dot"></div>
+  <div class="decor-dot"></div>
+  <div class="decor-dot"></div>
+
+  <div class="shake-cat-wrap">
+    <img class="shake-cat-img" src="cat.png" alt="摇晃小猫">
+  </div>
+  <div class="banner-content">
+    <h1 class="banner-title"></h1>
+    <p class="banner-subtitle">把温柔与可爱，藏进生活每一刻</p>
+    <a href="#character" class="btn-primary">立即探索</a>
+  </div>
+</section>
+
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo">Rilakkuma <span class="logo-text">轻松熊</span></div>
+    <ul class="nav-menu">
+      <li><a href="#banner" class="nav-text">首页</a></li>
+      <li><a href="#character" class="nav-text">角色介绍</a></li>
+      <li><a href="#brand" class="nav-text">品牌历程</a></li>
+      <li><a href="#news" class="nav-text">最新资讯</a></li>
+      <li><a href="#shop" class="nav-text">在线商城</a></li>
+      <li><a href="#community" class="nav-text">粉丝社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch">中文 <span class="line"></span> EN</div>
+      <button class="mode-switch">🌓</button>
+      <div class="user-login login-text">登录</div>
+    </div>
+  </div>
+</header>
+
+<section class="character-section section-padding" id="character">
+  <div class="decor-dot"></div>
+  <div class="container">
+    <div class="section-title">
+      <h2 class="char-title">角色介绍</h2>
+      <p class="char-sub">每一位小可爱，都有专属温柔性格</p>
+    </div>
+    <div class="character-grid">
+      <div class="character-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar">
+          <img src="qsx.jpg" alt="轻松熊">
+        </div>
+        <h3 class="c1-name">轻松熊</h3>
+        <p class="c1-desc">慵懒爱发呆，享受悠闲时光，治愈感满满。</p>
+      </div>
+      <div class="character-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar">
+          <img src="xbx.jpg" alt="小白熊">
+        </div>
+        <h3 class="c2-name">小白熊</h3>
+        <p class="c2-desc">温柔细腻心灵手巧，安静又体贴。</p>
+      </div>
+      <div class="character-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar">
+          <img src="xhj.jpg" alt="小黄鸡">
+        </div>
+        <h3 class="c3-name">小黄鸡</h3>
+        <p class="c3-desc">活泼元气满满，是大家的开心果。</p>
+      </div>
+      <div class="character-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar">
+          <img src="xzx.jpg" alt="小棕熊">
+        </div>
+        <h3 class="c4-name">小棕熊</h3>
+        <p class="c4-desc">开朗外向，喜欢和伙伴一起玩耍。</p>
+      </div>
+      <div class="character-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar">
+          <img src="lxl.jpg" alt="蓝小狼">
+        </div>
+        <h3 class="c5-name">蓝小狼</h3>
+        <p class="c5-desc">温柔带点小调皮，是轻松熊最好伙伴。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,60 C300,100 500,20 800,70 C1000,100 1200,30 1200,30 V120 H0 Z" fill="#f8f1eb" opacity="0.5"></path>
+  </svg>
+</div>
+
+<section class="brand-history section-padding" id="brand">
+  <div class="decor-dot"></div>
+  <div class="container">
+    <div class="section-title">
+      <h2 class="brand-title">品牌历程</h2>
+      <p class="brand-sub">从诞生到风靡，治愈无数人的软萌故事</p>
+    </div>
+    <div class="history-item">
+      <div class="history-year">2003</div>
+      <div class="history-text">
+        <h4 class="h1-t">角色诞生</h4>
+        <p class="h1-d">轻松熊由日本知名设计师精心原创设计，以慵懒、佛系、治愈为核心风格，2003年正式面世。</p>
+      </div>
+    </div>
+    <div class="history-item">
+      <div class="history-year">2006</div>
+      <div class="history-text">
+        <h4 class="h2-t">周边发行</h4>
+        <p class="h2-d">2006年开始官方陆续推出玩偶、文具、生活用品等全系列周边，迅速在亚洲地区走红。</p>
+      </div>
+    </div>
+    <div class="history-item">
+      <div class="history-year">2015</div>
+      <div class="history-text">
+        <h4 class="h3-t">走向世界</h4>
+        <p class="h3-d">2015年后品牌正式走向国际化，风靡多国，成为全球公认的经典治愈系卡通IP。</p>
+      </div>
+    </div>
+    <div class="history-item">
+      <div class="history-year">至今</div>
+      <div class="history-text">
+        <h4 class="h4-t">持续更新</h4>
+        <p class="h4-d">多年来坚持推出节日限定、季节限定联名系列，始终保持温柔治愈的初心。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news-section section-padding" id="news">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="news-title">最新资讯</h2>
+      <p class="news-sub">第一时间了解轻松熊新品与活动动态</p>
+    </div>
+    <div class="news-wrapper">
+      <div class="news-carousel">
+        <div class="news-img-box active"><img src="news.jpg" alt="资讯配图"></div>
+        <div class="news-img-box"><img src="news2.jpg" alt="资讯配图"></div>
+        <div class="news-img-box"><img src="news3.jpg" alt="资讯配图"></div>
+      </div>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="n1-t">2026春日限定周边全新上架</span><span>04-20</span>
+        </div>
+        <div class="news-item">
+          <span class="n2-t">线下主题快闪店全国开启</span><span>04-10</span>
+        </div>
+        <div class="news-item">
+          <span class="n3-t">全新治愈动画短片更新</span><span>03-28</span>
+        </div>
+        <div class="news-item">
+          <span class="n4-t">文创联名系列正式发布</span><span>03-15</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="new-product section-padding">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="prod-title">新品推荐</h2>
+      <p class="prod-sub">每季限定好物，温柔治愈相伴</p>
+    </div>
+    <div class="product-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:25px;">
+      <div class="character-card product-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar product-img">
+          <img src="pin1.jpg" alt="新品">
+        </div>
+        <h3 class="p1-name">春日毛绒公仔</h3>
+        <p class="p1-price">¥99</p>
+      </div>
+      <div class="character-card product-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar product-img">
+          <img src="pin2.jpg" alt="新品">
+        </div>
+        <h3 class="p2-name">卡通双肩背包</h3>
+        <p class="p2-price">¥129</p>
+      </div>
+      <div class="character-card product-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar product-img">
+          <img src="pin3.jpg" alt="新品">
+        </div>
+        <h3 class="p3-name">陶瓷马克杯</h3>
+        <p class="p3-price">¥49</p>
+      </div>
+      <div class="character-card product-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar product-img">
+          <img src="pin4.jpg" alt="新品">
+        </div>
+        <h3 class="p4-name">斑马联名限定笔</h3>
+        <p class="p4-price">¥14.9</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop-section section-padding" id="shop">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="shop-title">在线商城</h2>
+      <p class="shop-sub">正版周边一站式选购</p>
+    </div>
+    <div class="shop-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;">
+      <div class="character-card shop-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar shop-img">
+          <img src="shop1.jpg" alt="商城">
+        </div>
+        <h3 class="s1-name">治愈系抱枕靠垫</h3>
+        <p class="s1-price">¥79</p>
+      </div>
+      <div class="character-card shop-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar shop-img">
+          <img src="shop2.jpg" alt="商城">
+        </div>
+        <h3 class="s2-name">卡通钥匙挂件</h3>
+        <p class="s2-price">¥29</p>
+      </div>
+      <div class="character-card shop-card card-item">
+        <div class="heart">♡</div>
+        <div class="character-avatar shop-img">
+          <img src="shop3.jpg" alt="商城">
+        </div>
+        <h3 class="s3-name">轻松熊居家睡衣</h3>
+        <p class="s3-price">¥159</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="review-section section-padding">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="review-title">用户评价</h2>
+      <p class="review-sub">来自粉丝真实口碑好评</p>
+    </div>
+    <div class="review-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;">
+      <div class="review-card card-item">
+        <div class="heart">♡</div>
+        <div class="star">★★★★★</div>
+        <p class="review-desc">质感超柔软颜值很高，放桌面特别治愈心情。</p>
+        <p class="review-name">—— 小团子</p>
+      </div>
+      <div class="review-card card-item">
+        <div class="heart">♡</div>
+        <div class="star">★★★★★</div>
+        <p class="review-desc">正版细节做工满分，配色温柔百搭，送礼自用都合适。</p>
+        <p class="review-name">—— 治愈爱好者</p>
+      </div>
+      <div class="review-card card-item">
+        <div class="heart">♡</div>
+        <div class="star">★★★★★</div>
+        <p class="review-desc">一直很喜欢轻松熊周边，质量在线颜值耐看。</p>
+        <p class="review-name">—— 小熊控</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="community-section section-padding" id="community" style="background:rgba(255,255,255,0.4);border-radius:25px;margin:0 20px;">
+  <div class="container">
+    <div class="section-title">
+      <h2 class="comm-title">粉丝社区</h2>
+      <p class="comm-sub">收藏手绘开箱分享聚集地</p>
+    </div>
+    <div class="community-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;">
+      <div class="character-card community-card card-item">
+        <div class="heart">♡</div>
+        <div style="height:200px;overflow:hidden;border-radius:15px 15px 0 0;">
+          <img src="m1.jpg">
+        </div>
+        <p class="cmm1-desc" style="padding:20px;opacity:0.8;">粉丝收藏全屋实拍分享</p>
+      </div>
+      <div class="character-card community-card card-item">
+        <div class="heart">♡</div>
+        <div style="height:200px;overflow:hidden;border-radius:15px 15px 0 0;">
+          <img src="m2.jpg">
+        </div>
+        <p class="cmm2-desc" style="padding:20px;opacity:0.8;">粉丝手绘轻松熊日常插画</p>
+      </div>
+      <div class="character-card community-card card-item">
+        <div class="heart">♡</div>
+        <div style="height:200px;overflow:hidden;border-radius:15px 15px 0 0;">
+          <img src="m3.jpg">
+        </div>
+        <p class="cmm3-desc" style="padding:20px;opacity:0.8;">限定周边全套开箱</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe-section">
+  <div class="decor-dot"></div>
+  <h3 class="sub-title">订阅最新治愈动态</h3>
+  <form>
+    <input type="email" class="subscribe-input" placeholder="请输入邮箱">
+    <button class="subscribe-btn">立即订阅</button>
+  </form>
+</section>
+
+<footer style="background:#665c54;color:#fff;padding:60px 0 30px;">
+  <div class="decor-dot"></div>
+  <div class="container">
+    <div class="footer-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;">
+      <div class="footer-col">
+        <div class="foot-logo" style="font-size:24px;font-weight:700;margin-bottom:20px;">Rilakkuma 轻松熊</div>
+        <p class="foot-desc" style="opacity:0.85;line-height:1.8;">以温柔治愈为初心，陪伴每一个热爱生活的人。</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-nav-t" style="font-size:18px;margin-bottom:20px;">快速导航</h4>
+        <ul class="footer-links">
+          <li><a href="#banner" class="f-nav1">首页</a></li>
+          <li><a href="#character" class="f-nav2">角色介绍</a></li>
+          <li><a href="#brand" class="f-nav3">品牌历程</a></li>
+          <li><a href="#news" class="f-nav4">最新资讯</a></li>
+          <li><a href="#shop" class="f-nav5">在线商城</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-serv-t" style="font-size:18px;margin-bottom:20px;">客户服务</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="srv1">购物指南</a></li>
+          <li><a href="#" class="srv2">售后政策</a></li>
+          <li><a href="#" class="srv3">物流查询</a></li>
+          <li><a href="#" class="srv4">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="foot-about-t" style="font-size:18px;margin-bottom:20px;">关于我们</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="abt1">品牌简介</a></li>
+          <li><a href="#" class="abt2">合作咨询</a></li>
+          <li><a href="#" class="abt3">版权声明</a></li>
+          <li><a href="#" class="abt4">隐私政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.2);">
+      <p class="copyright">© 2026 Rilakkuma轻松熊治愈主题网页 课程作业 仅供学习使用</p>
+    </div>
+  </div>
+</footer>
+
+<div class="back-top">🐻</div>
+<div class="music-btn" id="musicBtn">🔇</div>
+<script>
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.querySelector('.loading-wrap').classList.add('hide'),1200);
+});
+
+const progressBar = document.querySelector('.progress-bar-top');
+window.addEventListener('scroll', () => {
+  let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  let scrolled = (winScroll / height) * 100;
+  progressBar.style.width = scrolled + "%";
+});
+
+const header = document.querySelector('header');
+window.addEventListener('scroll', function(){
+  if(window.scrollY > 80){
+    header.classList.add('active');
+  }else{
+    header.classList.remove('active');
+  }
+});
+
+const titleEl = document.querySelector('.banner-title');
+let titleText = "Rilakkuma Healing Life";
+let idx = 0;
+function typeWrite(){
+  if(idx < titleText.length){
+    titleEl.innerText += titleText.charAt(idx);
+    idx++;
+    setTimeout(typeWrite, 120);
+  }
+}
+window.onload = typeWrite;
+
+let carouselIndex = 0;
+const carouselImgs = document.querySelectorAll('.news-img-box');
+function showCarousel(){
+  carouselImgs.forEach((item,idx)=>{
+    item.classList.remove('active');
+    if(idx === carouselIndex){
+      item.classList.add('active');
+    }
+  });
+  carouselIndex = (carouselIndex + 1) % carouselImgs.length;
+}
+setInterval(showCarousel,3000);
+
+const langData = {
+  zh: {
+    logoText: "轻松熊",
+    navText: ["首页", "角色介绍", "品牌历程", "最新资讯", "在线商城", "粉丝社区"],
+    bannerTitle: "轻松小熊 治愈日常",
+    bannerSub: "把温柔与可爱，藏进生活每一刻",
+    bannerBtn: "立即探索",
+
+    charTitle: "角色介绍",
+    charSub: "每一位小可爱，都有专属温柔性格",
+    c1Name: "轻松熊",
+    c1Desc: "慵懒爱发呆，享受悠闲时光，治愈感满满。",
+    c2Name: "小白熊",
+    c2Desc: "温柔细腻心灵手巧，安静又体贴。",
+    c3Name: "小黄鸡",
+    c3Desc: "活泼元气满满，是大家的开心果。",
+    c4Name: "小棕熊",
+    c4Desc: "开朗外向，喜欢和伙伴一起玩耍。",
+    c5Name: "蓝小狼",
+    c5Desc: "温柔带点小调皮，是轻松熊最好伙伴。",
+
+    brandTitle: "品牌历程",
+    brandSub: "从诞生到风靡，治愈无数人的软萌故事",
+    h1T: "角色诞生",
+    h1D: "轻松熊由日本知名设计师精心原创设计，2003年正式面世。",
+    h2T: "周边发行",
+    h2D: "2006年官方推出玩偶、文具、生活用品，迅速在亚洲走红。",
+    h3T: "走向世界",
+    h3D: "2015年品牌国际化，成为全球经典治愈系卡通IP。",
+    h4T: "持续更新",
+    h4D: "每年推出节日限定系列，始终保持温柔治愈的初心。",
+
+    newsTitle: "最新资讯",
+    newsSub: "第一时间了解轻松熊新品与活动动态",
+    n1T: "2026春日限定周边全新上架",
+    n2T: "线下主题快闪店全国开启",
+    n3T: "全新治愈动画短片更新",
+    n4T: "文创联名系列正式发布",
+
+    prodTitle: "新品推荐",
+    prodSub: "每季限定好物，温柔治愈相伴",
+    p1Name: "春日毛绒公仔", p1Price: "¥99",
+    p2Name: "卡通双肩背包", p2Price: "¥129",
+    p3Name: "陶瓷马克杯", p3Price: "¥49",
+    p4Name: "斑马联名限定笔", p4Price: "¥14.9",
+
+    shopTitle: "在线商城",
+    shopSub: "正版周边一站式选购",
+    s1Name: "治愈系抱枕靠垫", s1Price: "¥79",
+    s2Name: "卡通钥匙挂件", s2Price: "¥29",
+    s3Name: "轻松熊居家睡衣", s3Price: "¥159",
+
+    reviewTitle: "用户评价",
+    reviewSub: "来自粉丝真实口碑好评",
+    review1: "手感超级柔软，质量超好，放在桌面超治愈！",
+    review2: "颜色温柔，细节完美，送礼自用都超合适～",
+    review3: "轻松熊全套收藏，品质永远在线，太爱了！",
+    name1: "—— 小团子",
+    name2: "—— 治愈爱好者",
+    name3: "—— 小熊忠实粉",
+
+    commTitle: "粉丝社区",
+    commSub: "收藏手绘开箱分享聚集地",
+    comm1: "粉丝收藏全屋实拍分享",
+    comm2: "粉丝手绘轻松熊日常插画",
+    comm3: "限量版周边开箱实拍",
+
+    subTitle: "订阅最新治愈动态",
+    subPlaceholder: "请输入邮箱",
+    subBtn: "立即订阅",
+
+    footNavT: "快速导航",
+    footServT: "客户服务",
+    footAboutT: "关于我们",
+    footDesc: "以温柔治愈为初心，陪伴每一个热爱生活的人。",
+    copyright: "© 2026 Rilakkuma轻松熊主题网页 课程作业仅供学习使用"
+  },
+  en: {
+    logoText: "Rilakkuma",
+    navText: ["Home", "Characters", "Brand", "News", "Shop", "Community"],
+    loginText: "Login",
+    bannerTitle: "Rilakkuma Healing Life",
+    bannerSub: "Keep tenderness in every moment of life",
+    bannerBtn: "Explore Now",
+
+    charTitle: "Characters",
+    charSub: "Each has a unique and gentle personality",
+    c1Name: "Rilakkuma",
+    c1Desc: "Lazy and relaxed, enjoying quiet healing time.",
+    c2Name: "White Bear",
+    c2Desc: "Gentle and kind, quiet and lovely personality.",
+    c3Name: "Yellow Chick",
+    c3Desc: "Energetic and lively, the happy mood maker.",
+    c4Name: "Brown Bear",
+    c4Desc: "Cheerful and outgoing, loves playing with friends.",
+    c5Name: "Blue Wolf",
+    c5Desc: "Gentle and playful, best friend of Rilakkuma.",
+
+    brandTitle: "Brand History",
+    brandSub: "A warm story that heals millions of people",
+    h1T: "Birth",
+    h1D: "Rilakkuma was created in 2003 by a Japanese designer.",
+    h2T: "Merchandise",
+    h2D: "Officially launched plush and stationery in 2006.",
+    h3T: "Global",
+    h3D: "Became a famous worldwide healing IP in 2015.",
+    h4T: "Update",
+    h3D: "New limited editions released every year.",
+
+    newsTitle: "Latest News",
+    newsSub: "Get new product updates quickly",
+    n1T: "2026 Spring Limited Edition Released",
+    n2T: "Offline Pop-up Store Opened",
+    n3T: "New Animation Released",
+    n4T: "Co-brand Series Launched",
+
+    prodTitle: "New Arrivals",
+    prodSub: "Warm and lovely limited products",
+    p1Name: "Plush Doll", p1Price: "$14",
+    p2Name: "Backpack", p2Price: "$18",
+    p3Name: "Ceramic Mug", p3Price: "$7",
+    p4Name: "Gel Pen", p4Price: "$2",
+
+    shopTitle: "Online Shop",
+    shopSub: "Official authentic merchandise",
+    s1Name: "Pillow Cushion", s1Price: "$11",
+    s2Name: "Keychain", s2Price: "$4",
+    s3Name: "Pajama Set", s3Price: "$22",
+
+    reviewTitle: "User Reviews",
+    reviewSub: "Real feedback from fans",
+    review1: "Super soft texture and high quality, great for decorating my desk.",
+    review2: "Perfect details with soft colors, ideal for gifts or personal use.",
+    review3: "I love all Rilakkuma products, the quality is always great.",
+    name1: "—— Little Bun",
+    name2: "—— Healing Lover",
+    name3: "—— Bear Fan",
+
+    commTitle: "Community",
+    commSub: "Fans sharing & collection hub",
+    comm1: "Fans' collection display",
+    comm2: "Fans' hand-drawn art",
+    comm3: "Limited edition unboxing",
+
+    subTitle: "Subscribe Latest News",
+    subPlaceholder: "Enter your email",
+    subBtn: "Subscribe Now",
+
+    footNavT: "Navigation",
+    footServT: "Service",
+    footAboutT: "About Us",
+    footDesc: "A warm brand that brings healing and happiness to life.",
+    copyright: "© 2026 Rilakkuma Website For Education Use Only"
+  }
+};
+
+let isChinese = true;
+const langSwitch = document.querySelector('.lang-switch');
+const modeSwitch = document.querySelector('.mode-switch');
+
+function setLang() {
+  let d = isChinese ? langData.zh : langData.en;
+
+  document.querySelector('.logo-text').innerText = d.logoText;
+  document.querySelectorAll('.nav-text').forEach((item, i) => item.innerText = d.navText[i]);
+  document.querySelector('.login-text').innerText = d.loginText;
+  document.querySelector('.banner-subtitle').innerText = d.bannerSub;
+  document.querySelector('.btn-primary').innerText = d.bannerBtn;
+
+  document.querySelector('.char-title').innerText = d.charTitle;
+  document.querySelector('.char-sub').innerText = d.charSub;
+  document.querySelector('.c1-name').innerText = d.c1Name;
+  document.querySelector('.c1-desc').innerText = d.c1Desc;
+  document.querySelector('.c2-name').innerText = d.c2Name;
+  document.querySelector('.c2-desc').innerText = d.c2Desc;
+  document.querySelector('.c3-name').innerText = d.c3Name;
+  document.querySelector('.c3-desc').innerText = d.c3Desc;
+  document.querySelector('.c4-name').innerText = d.c4Name;
+  document.querySelector('.c4-desc').innerText = d.c4Desc;
+  document.querySelector('.c5-name').innerText = d.c5Name;
+  document.querySelector('.c5-desc').innerText = d.c5Desc;
+
+  document.querySelector('.brand-title').innerText = d.brandTitle;
+  document.querySelector('.brand-sub').innerText = d.brandSub;
+  document.querySelector('.h1-t').innerText = d.h1T;
+  document.querySelector('.h1-d').innerText = d.h1D;
+  document.querySelector('.h2-t').innerText = d.h2T;
+  document.querySelector('.h2-d').innerText = d.h2D;
+  document.querySelector('.h3-t').innerText = d.h3T;
+  document.querySelector('.h3-d').innerText = d.h3D;
+  document.querySelector('.h4-t').innerText = d.h4T;
+  document.querySelector('.h4-d').innerText = d.h4D;
+
+  document.querySelector('.news-title').innerText = d.newsTitle;
+  document.querySelector('.news-sub').innerText = d.newsSub;
+  document.querySelector('.n1-t').innerText = d.n1T;
+  document.querySelector('.n2-t').innerText = d.n2T;
+  document.querySelector('.n3-t').innerText = d.n3T;
+  document.querySelector('.n4-t').innerText = d.n4T;
+
+  document.querySelector('.prod-title').innerText = d.prodTitle;
+  document.querySelector('.prod-sub').innerText = d.prodSub;
+  document.querySelector('.p1-name').innerText = d.p1Name;
+  document.querySelector('.p1-price').innerText = d.p1Price;
+  document.querySelector('.p2-name').innerText = d.p2Name;
+  document.querySelector('.p2-price').innerText = d.p2Price;
+  document.querySelector('.p3-name').innerText = d.p3Name;
+  document.querySelector('.p3-price').innerText = d.p3Price;
+  document.querySelector('.p4-name').innerText = d.p4Name;
+  document.querySelector('.p4-price').innerText = d.p4Price;
+
+  document.querySelector('.shop-title').innerText = d.shopTitle;
+  document.querySelector('.shop-sub').innerText = d.shopSub;
+  document.querySelector('.s1-name').innerText = d.s1Name;
+  document.querySelector('.s1-price').innerText = d.s1Price;
+  document.querySelector('.s2-name').innerText = d.s2Name;
+  document.querySelector('.s2-price').innerText = d.s2Price;
+  document.querySelector('.s3-name').innerText = d.s3Name;
+  document.querySelector('.s3-price').innerText = d.s3Price;
+
+  document.querySelector('.review-title').innerText = d.reviewTitle;
+  document.querySelector('.review-sub').innerText = d.reviewSub;
+
+  document.querySelector('.comm-title').innerText = d.commTitle;
+  document.querySelector('.comm-sub').innerText = d.commSub;
+  document.querySelector('.comm1').innerText = d.comm1;
+  document.querySelector('.comm2').innerText = d.comm2;
+  document.querySelector('.comm3').innerText = d.comm3;
+
+  document.querySelector('.sub-title').innerText = d.subTitle;
+  document.querySelector('.subscribe-input').placeholder = d.subPlaceholder;
+  document.querySelector('.subscribe-btn').innerText = d.subBtn;
+
+  document.querySelector('.foot-nav-t').innerText = d.footNavT;
+  document.querySelector('.foot-serv-t').innerText = d.footServT;
+  document.querySelector('.foot-about-t').innerText = d.footAboutT;
+  document.querySelector('.foot-desc').innerText = d.footDesc;
+  document.querySelector('.copyright').innerText = d.copyright;
+
+  const titleEl = document.querySelector('.banner-title');
+  titleEl.innerText = "";
+  const titleText = d.bannerTitle;
+  let idx = 0;
+  function typeWrite() {
+    if (idx < titleText.length) {
+      titleEl.innerText += titleText.charAt(idx);
+      idx++;
+      setTimeout(typeWrite, 80);
+    }
+  }
+  typeWrite();
+
+  langSwitch.innerHTML = isChinese ? '中文 <span class="line"></span> EN' : 'CN <span class="line"></span> English';
+}
+
+langSwitch.onclick = function () {
+  isChinese = !isChinese;
+  setLang();
+};
+
+modeSwitch.onclick = function(){
+  document.body.classList.toggle('dark-mode');
+  this.innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌓';
+};
+
+const observe = new IntersectionObserver((list)=>{
+  list.forEach(item=>{
+    if(item.isIntersecting) item.target.classList.add('show');
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.section-title,.character-card,.history-item').forEach(el=>{
+  observe.observe(el);
+});
+
+const backTop = document.querySelector('.back-top');
+window.addEventListener('scroll',function(){
+  if(window.scrollY > 500){
+    backTop.classList.add('show');
+  }else{
+    backTop.classList.remove('show');
+  }
+});
+backTop.onclick = function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+let music = null;
+let playState = false;
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.onclick = function(){
+  if(!music){
+    music = new Audio("https://cdn125.wonderful888.com/mp3/mp3/20250512/1715484921_1187.mp3");
+    music.loop = true;
+    music.volume = 0.3;
+  }
+  if(!playState){
+    music.play();
+    musicBtn.innerText = '🔊';
+    playState = true;
+  }else{
+    music.pause();
+    musicBtn.innerText = '🔇';
+    playState = false;
+  }
+};
+
+document.querySelectorAll('.heart').forEach(h=>{
+  h.onclick = ()=>{
+    h.classList.toggle('active');
+    h.innerText = h.classList.contains('active') ? '♥' : '♡';
+  }
+});
+
+document.addEventListener('click', function(e){
+  const particle = document.createElement('div');
+  particle.className = 'click-particle';
+  const items = ['💖','🐻','✨','🌸'];
+  particle.innerText = items[Math.floor(Math.random()*items.length)];
+  particle.style.left = e.pageX + 'px';
+  particle.style.top = e.pageY + 'px';
+  document.body.appendChild(particle);
+  setTimeout(()=>particle.remove(),1200);
+});
+
+const cards = document.querySelectorAll('.character-card, .review-card, .shop-card');
+cards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const angleX = ((y - centerY) / centerY) * 6;
+    const angleY = ((centerX - x) / centerX) * 6;
+    card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+  });
+});
+
+function createFallItem(){
+  const fall = document.createElement('div');
+  fall.className = 'fall-item';
+  fall.innerText = window.fallItemType || '🌸';
+  fall.style.left = Math.random()*100 + '%';
+  fall.style.animationDuration = (Math.random()*5+5) + 's';
+  document.body.appendChild(fall);
+  setTimeout(()=>fall.remove(),10000);
+}
+setInterval(createFallItem, 2000);
+
+const mouseFollow = document.createElement('div');
+mouseFollow.className = 'mouse-follow';
+document.body.appendChild(mouseFollow);
+document.addEventListener('mousemove', e => {
+  mouseFollow.style.left = e.clientX - 22.5 + 'px';
+  mouseFollow.style.top = e.clientY - 22.5 + 'px';
+});
+
+function hideBearOnMobile(){
+  let b = document.querySelector('.side-bear');
+  if(b) b.style.display = window.innerWidth <= 768 ? 'none' : 'block';
+}
+window.addEventListener('resize', hideBearOnMobile);
+hideBearOnMobile();
+
+// 侧边轻松熊桌面精灵 + 实时时间（一直显示）
+const bearSprite = document.getElementById('bearSprite');
+const bearFaces = ['🐻', '🐻‍❄️', '🧸', '🐻'];
+let faceIndex = 0;
+bearSprite.addEventListener('click', () => {
+  faceIndex = (faceIndex + 1) % bearFaces.length;
+  const clockHtml = '<div class="side-clock" id="sideClock">00:00:00</div>';
+  bearSprite.innerHTML = bearFaces[faceIndex] + clockHtml;
+  bearSprite.classList.add('active');
+  setTimeout(() => bearSprite.classList.remove('active'), 500);
+});
+
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  const timeStr = `${h}:${m}:${s}`;
+  const clockEl = document.getElementById('sideClock');
+  if (clockEl) clockEl.innerText = timeStr;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// 暗色模式星空
+function createStars() {
+  const body = document.body;
+  if (!body.classList.contains('dark-mode')) return;
+  const count = 50;
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    body.appendChild(star);
+  }
+}
+createStars();
+</script>
